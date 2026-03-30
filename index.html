@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Structures Study Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #eff6ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbeafe;
+      --success: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 850px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px 40px;
+    }
+
+    section {
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .intro-box,
+    .source-box,
+    .quiz-box,
+    .flashcard,
+    .chapter-card,
+    .tip-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border: 1px solid #eef2ff;
+    }
+
+    .intro-box,
+    .source-box,
+    .tip-box,
+    .quiz-box {
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .chapter-card {
+      border-top: 5px solid var(--secondary);
+    }
+
+    .chapter-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .chapter-card p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.85rem;
+      margin: 3px 4px 0 0;
+    }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .flashcard h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .flashcard p {
+      color: var(--muted);
+    }
+
+    .quiz-box ol {
+      padding-left: 20px;
+      margin-top: 10px;
+    }
+
+    .quiz-box li {
+      margin-bottom: 10px;
+    }
+
+    .tip-box {
+      background: var(--success);
+      border-left: 6px solid #22c55e;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    code {
+      background: #eef2ff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Data Structures Study Hub</h1>
+    <p>
+      A beginner-friendly website based on the chapter structure of
+      <em>Data Structures and Algorithms in C++</em>.
+      Use this page to organize topics, review concepts, and prepare for quizzes and exams.
+    </p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#chapters">Chapters</a></li>
+      <li><a href="#flashcards">Flashcards</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#study-tips">Study Tips</a></li>
+      <li><a href="#source">Source</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section id="overview">
+      <h2 class="section-title">Overview</h2>
+      <div class="intro-box">
+        <p>
+          This website organizes major Data Structures topics into a clear learning path.
+          It starts with C++ basics and object-oriented design, then moves into arrays,
+          linked lists, stacks, queues, trees, heaps, hash tables, sorting, graphs,
+          dynamic programming, and memory management.
+        </p>
+      </div>
+    </section>
+
+    <section id="chapters">
+      <h2 class="section-title">Chapter Map</h2>
+      <div class="grid">
+        <div class="chapter-card">
+          <h3>1. A C++ Primer</h3>
+          <p>Learn the language basics needed to implement data structures and algorithms.</p>
+          <span class="tag">syntax</span>
+          <span class="tag">functions</span>
+          <span class="tag">classes</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>2. Object-Oriented Design</h3>
+          <p>Build a foundation in abstraction, inheritance, polymorphism, templates, and exceptions.</p>
+          <span class="tag">OOP</span>
+          <span class="tag">design</span>
+          <span class="tag">templates</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>3. Arrays, Linked Lists, and Recursion</h3>
+          <p>Understand linear data organization and recursive problem-solving.</p>
+          <span class="tag">arrays</span>
+          <span class="tag">linked lists</span>
+          <span class="tag">recursion</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>4. Analysis Tools</h3>
+          <p>Study algorithm efficiency using growth rates and Big-O notation.</p>
+          <span class="tag">Big-O</span>
+          <span class="tag">runtime</span>
+          <span class="tag">complexity</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>5. Stacks, Queues, and Deques</h3>
+          <p>Explore classic abstract data types used for ordering and processing data.</p>
+          <span class="tag">stack</span>
+          <span class="tag">queue</span>
+          <span class="tag">deque</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>6. List and Iterator ADTs</h3>
+          <p>Learn how lists and iterators support flexible traversal and storage.</p>
+          <span class="tag">lists</span>
+          <span class="tag">iterators</span>
+          <span class="tag">ADT</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>7. Trees</h3>
+          <p>Move beyond linear structures into hierarchical data organization.</p>
+          <span class="tag">trees</span>
+          <span class="tag">binary trees</span>
+          <span class="tag">traversal</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>8. Heaps and Priority Queues</h3>
+          <p>Use specialized structures for efficiently tracking highest- or lowest-priority items.</p>
+          <span class="tag">heap</span>
+          <span class="tag">priority queue</span>
+          <span class="tag">ordering</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>9. Hash Tables, Maps, and Skip Lists</h3>
+          <p>Study fast lookup methods and key-value storage structures.</p>
+          <span class="tag">hashing</span>
+          <span class="tag">maps</span>
+          <span class="tag">skip lists</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>10. Search Trees</h3>
+          <p>Learn balanced search structures such as AVL trees, splay trees, and related forms.</p>
+          <span class="tag">BST</span>
+          <span class="tag">AVL</span>
+          <span class="tag">search trees</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>11. Sorting, Sets, and Selection</h3>
+          <p>Compare important sorting methods and set-based operations.</p>
+          <span class="tag">sorting</span>
+          <span class="tag">sets</span>
+          <span class="tag">selection</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>12. Strings and Dynamic Programming</h3>
+          <p>Handle text processing and optimization strategies using structured subproblems.</p>
+          <span class="tag">strings</span>
+          <span class="tag">DP</span>
+          <span class="tag">pattern matching</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>13. Graph Algorithms</h3>
+          <p>Model networks and solve traversal, shortest path, and spanning tree problems.</p>
+          <span class="tag">graphs</span>
+          <span class="tag">BFS/DFS</span>
+          <span class="tag">shortest path</span>
+        </div>
+
+        <div class="chapter-card">
+          <h3>14. Memory Management and B-Trees</h3>
+          <p>Examine system-level structures and techniques for large-scale data organization.</p>
+          <span class="tag">memory</span>
+          <span class="tag">B-trees</span>
+          <span class="tag">storage</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="flashcards">
+      <h2 class="section-title">Flashcards</h2>
+      <div class="flashcards-grid">
+        <div class="flashcard">
+          <h4>What is a data structure?</h4>
+          <p>A data structure is a way of organizing and storing data so that it can be accessed and modified efficiently.</p>
+        </div>
+
+        <div class="flashcard">
+          <h4>What does Big-O describe?</h4>
+          <p>Big-O describes how an algorithm’s running time or memory usage grows as input size increases.</p>
+        </div>
+
+        <div class="flashcard">
+          <h4>What is recursion?</h4>
+          <p>Recursion is a problem-solving method where a function solves a problem by calling itself on smaller subproblems.</p>
+        </div>
+
+        <div class="flashcard">
+          <h4>What is the difference between a stack and a queue?</h4>
+          <p>A stack uses LIFO (last in, first out), while a queue uses FIFO (first in, first out).</p>
+        </div>
+
+        <div class="flashcard">
+          <h4>Why are trees important?</h4>
+          <p>Trees model hierarchical relationships and support efficient searching, insertion, and traversal.</p>
+        </div>
+
+        <div class="flashcard">
+          <h4>What is hashing used for?</h4>
+          <p>Hashing maps keys to locations in a table to support fast average-case lookup and insertion.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2 class="section-title">Quick Practice Quiz</h2>
+      <div class="quiz-box">
+        <p>Try answering these before checking your notes:</p>
+        <ol>
+          <li>Why might a linked list be preferred over an array in some situations?</li>
+          <li>What does <code>O(n log n)</code> mean in simple terms?</li>
+          <li>How does a queue behave differently from a stack?</li>
+          <li>Why is balancing important in search trees?</li>
+          <li>What kind of real-world system can be modeled as a graph?</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="study-tips">
+      <h2 class="section-title">Study Tips</h2>
+      <div class="tip-box">
+        <p>
+          Start with Chapters 1–4 if you are a beginner. Those chapters build the language,
+          design, and analysis foundation needed to understand the later data structures deeply.
+        </p>
+      </div>
+      <div class="tip-box">
+        <p>
+          When studying each structure, always ask three questions:
+          <strong>How is data stored?</strong>,
+          <strong>What operations are efficient?</strong>,
+          and <strong>When should I use it?</strong>
+        </p>
+      </div>
+    </section>
+
+    <section id="source">
+      <h2 class="section-title">Source</h2>
+      <div class="source-box">
+        <p>
+          This study page was organized from the uploaded textbook’s chapter structure:
+          <em>Data Structures and Algorithms in C++ (Second Edition)</em>.
+        </p>
+        <p>
+          Source file:
+          <a href="https://www.genspark.ai/api/files/s/w6BNrTYD" target="_blank">
+            Open uploaded PDF
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Study smarter: understand the idea, trace an example, then code it yourself.</p>
+  </footer>
+</body>
+</html>
